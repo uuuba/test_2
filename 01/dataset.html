@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .tabs-nav{
+            display: flex;
+            gap: 20px;
+            font-size: 24px;
+        }
+
+        .tab-btn{
+            cursor: pointer;
+            border-bottom: solid 1px #777;
+        }
+
+        .tab-btn.active{
+            background-color: cadetblue;
+        }
+
+        .tab-pane{
+            padding: 20px;
+            font-size: 20px;
+            display:none;
+        }
+
+        .tab-pane.active{
+            display:block;
+        }
+    </style>
+</head>
+<body>
+
+<button class="delete-btn" test="bestRest" data-id="223" data-category="kitchen">
+    delete
+</button>
+
+<hr>
+
+<div class="tabs-nav">
+    <div class="tab-btn" data-target="tab-1">tab 1</div>
+    <div class="tab-btn" data-target="tab-2">tab 2</div>
+    <div class="tab-btn" data-target="tab-3">tab 3</div>
+</div>
+
+<div class="tabs-content">
+    <div id="tab-1" class="tab-pane active">content tab 1</div>
+    <div id="tab-2" class="tab-pane">content tab 2</div>
+    <div id="tab-3" class="tab-pane">content tab 3</div>
+</div>
+
+<script>
+    const btn = document.querySelector('.delete-btn');
+    btn.addEventListener('click',(e) =>{
+        const id = e.target.dataset.id;
+        const category = e.target.dataset.category;
+
+        console.log(`Element for delete: ${id}, category ${category}`);
+    });
+
+    const navs = document.querySelector('.tabs-nav');
+    navs.addEventListener('click', (e) => {
+        const targetBtn = e.target.closest('.tab-btn');
+        if (!targetBtn) return;
+
+        const tabId = targetBtn.dataset.target;
+
+        const activeBtn = document.querySelector('.tab-btn.active');
+        if (activeBtn) activeBtn.classList.remove('active');
+
+        const activePane = document.querySelector('.tab-pane.active');
+        if (activePane) activePane.classList.remove('active');
+
+        targetBtn.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+    });
+</script>
+
+</body>
+</html>

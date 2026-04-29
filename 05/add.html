@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>    
+   <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Pозумний дім </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <!-- <a class="nav-link active" aria-current="page" href="#">Home</a>  -->
+        </li>
+        <li class="nav-item">
+          <!-- <a class="nav-link" href="#">Link</a>     -->
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Кухня
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Кухня</a></li>
+            <li><a class="dropdown-item" href="#">Вітальня</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">спальна кімната</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <!-- <a class="nav-link disabled" aria-disabled="true">Disabled</a> -->
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Пошук</button>
+      </form>
+    </div>
+  </div>
+</nav>
+  <h1 class="text-center my-4">Розумний Будинок</h1>
+
+<div class="container mt-4" bis_skin_checked="1">
+    <div class="row g-4" bis_skin_checked="1">
+
+      <div class="col-md-4" bis_skin_checked="1">
+        <div class="card card-custom" bis_skin_checked="1">
+          <h5>Температура</h5>
+          <P class="value">22℃</P>
+          <span class="status status-on">On</span>
+          <button class="btn btn-primary btn-control">Вимкнути</button>
+        </div>
+      </div>
+
+      <div class="col-md-4" bis_skin_checked="1">
+        <div class="card card-custom" bis_skin_checked="1">
+          <h5>Вологість</h5>
+          <p class="value">нормальна 47%</p>    
+          <span class="status status-off">Off</span>
+          <button class="btn btn-primary btn-control">Увімкнути</button>
+        </div>
+      </div>
+
+      <div class="col-md-4" bis_skin_checked="1">
+        <div class="card card-custom" bis_skin_checked="1">
+          <h5>Освітлення</h5>
+          <span class="status status-on">Online</span>
+          <button class="btn btn-primary btn-control">Вимкнути</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+    </div>
+  </div>
+  </script>
+  <div class="container mt-5">
+
+    <h4 class="mb-3">Список пристроїв</h4>
+
+    <ul class="list-group">
+
+        <li class="list-group-item">
+            <input class="form-check-input me-2" type="checkbox">
+            Розумна розетка
+        </li>
+
+        <li class="list-group-item">
+            <input class="form-check-input me-2" type="checkbox">
+            Датчик диму
+        </li>
+
+        <li class="list-group-item list-group-item-danger" id="cameraItem">
+            <input class="form-check-input me-2" type="checkbox" id="cameraCheck">
+            Камера
+        </li>
+
+    </ul>
+
+</div>  
+</body>
+    <script src="script.js"></script>
+</html>

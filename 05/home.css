@@ -1,0 +1,38 @@
+.body {
+  background-color: #f4f6f8;
+  font-family: 'Arial', sans-serif;
+}
+
+
+.card-custom {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  height: 220px;
+}
+
+.badge {
+  font-size: 0.9rem;
+  padding: 0.5em 0.8em;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.badge-on {
+
+  background-color: #bbf7d0;
+  color: #166534;
+}
+
+.badge-off {
+  background-color: #fecaca;
+  color: #991b1b;
+}
+
+

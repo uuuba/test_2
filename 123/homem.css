@@ -1,0 +1,145 @@
+/* div{
+    width: 100px;
+    height: 100px;
+    color: black;
+    background: red;
+    transition: all 5s;
+
+}
+div:hover{
+    width: 300px;
+    color: aliceblue;
+    background: green;
+}
+
+#div1 {
+    transition-timing-function: linear;
+}
+#div1 {
+    transition-timing-function: ease;
+}
+#div3 {
+    transition-timing-function: ease-in;
+}
+#div4 {
+    transition-timing-function: ease-out;
+}
+#div5 {
+    transition-timing-function: ease-in-out;
+} */
+/* 
+html{
+    color: #5d38c1;
+}
+
+.btn{
+    padding: 15px 30px;
+    font-size: 18px;
+    background-color: transparent;
+
+    
+    border: 2px solid #3498db;
+    color: currentColor;
+    cursor: pointer;
+
+    transition: all .3s ease;
+}
+div{
+    background-color: currentColor;
+    height: 200px;
+    width: 100px;
+}
+
+.btn:hover{
+    background-color:#3498db;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .2);
+} */
+
+
+/* 
+
+
+
+
+
+.card{
+    padding: 2rem;
+    border-radius: 15px;
+    background-color: #fff;
+    transition: all .3s ease;
+    cursor: pointer;
+    border: 1px solid currentColor;
+
+    box-shadow: 0 8px 25px -10px currentColor;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px -5px currentColor;
+}
+
+.card-blue {
+    color: aqua;
+}
+
+.card-purple {
+    color: purple;
+}
+
+.card-orange {
+    color: orange;
+}
+
+.container{
+    display: flex;
+    gap: 20px;
+    padding: 40px;
+    background: #F5F5F5;
+}
+ */
+
+
+:root {
+    --target-lightness: 65%;
+    --target-chroma: 0.18;
+}
+
+.brand-primary {
+    --h: 260;
+}
+
+.brand-success {
+    --h: 146;
+}
+
+.brand-danger {
+    --h: 25;
+}
+
+.card {
+    background-color: oklch(var(--target-lightness) var(--target-chroma) var(--h));
+    
+    color: oklch(calc(var(--target-lightness) - 40%) 
+        var(--target-chroma) 
+        var(--h)
+    );
+
+    border: 2px solid oklch(
+        calc(var(--target-lightness)+10% )
+        var(--target-chroma) 
+        var(--h));
+    padding: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.banner{
+    --bg-color: #f1c40f
+    background-color:var(var(--bg-color))
+
+    color:oklch(from var(--bg-color)1-10% c h)
+}
+
+

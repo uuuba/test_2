@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Delegation Demo</title>
+    <style>
+        #list{
+            width: 300px;
+            padding: 20px;
+            border: 1px solid #333;
+        }
+        #list li{
+            cursor: pointer;
+            padding: 6px;
+            background-color: aqua;
+        }
+        #list li:hover{
+            background-color: gold;
+        }
+
+        .card{
+            border: 1px solid #333;
+            padding: 10px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #box{
+            border: 1px dashed #333;
+            padding: 10px;
+            min-height: 80px;
+            margin-top: 10px;
+        }
+
+        .item{
+            margin: 5px;
+            padding: 5px;
+            background-color: goldenrod;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .delete{
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        table{
+            border-collapse: collapse;
+            width: 300px;
+            margin-top: 15px;
+        }
+
+        td{
+            border: 1px solid #333;
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .active{
+            background-color: lightcoral;
+        }
+    </style>
+</head>
+<body>
+
+<ul id="list">
+    <li>item 1</li>
+    <li>item 2</li>
+    <li>item 3</li>
+</ul>
+
+<div id="cards">
+    <div class="card">card 1</div>
+    <div class="card">card 2</div>
+</div>
+
+<button id="add">Add item</button>
+
+<div id="box"></div>
+
+<table id="table">
+    <tr><td>Row 1</td></tr>
+    <tr><td>Row 2</td></tr>
+    <tr><td>Row 3</td></tr>
+</table>
+
+<script>
+const list = document.querySelector('#list')
+const cards = document.querySelector('#cards')
+const box = document.querySelector('#box')
+const addBtn = document.querySelector('#add')
+const table = document.querySelector('#table')
+
+// UL delegation
+list.addEventListener('click', function(e){
+    if (e.target.tagName !== 'LI') return
+    console.log('pressed:', e.target.textContent)
+    console.log('container:', this.id)
+})
+
+// Cards delegation
+cards.addEventListener('click', function (e){
+    const card = e.target.closest('.card')
+    if (!card) return
+    console.log(card.textContent)
+})
+
+// Add/remove items
+let counter = 1
+
+addBtn.addEventListener('click', function () {
+    const div = document.createElement('div')
+    div.className = 'item'
+    div.textContent = 'new item ' + counter++
+
+    const del = document.createElement('span')
+    del.className = 'delete'
+    del.innerText = 'x'
+
+    div.appendChild(del)
+    box.append(div)
+})
+
+box.addEventListener('click', function (e) {
+    const item = e.target.closest('.item')
+    if (!item) return
+
+    if (e.target.closest('.delete')) {
+        item.remove()
+        return
+    }
+
+    console.log('clicked:', item.textContent)
+})
+
+// Table delegation
+table.addEventListener('click', function (e) {
+    const td = e.target.closest('td')
+    if (!td) return
+    if(active)
+    td.classList.toggle('active')
+})
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 1-3: Геометрія</title>
+    <style>
+        .container { max-width: 600px; margin: auto; font-family: sans-serif; }
+        .box { 
+            width: 300px; height: 200px; border: 10px solid #2c3e50; 
+            padding: 20px; overflow: auto; background: #f9f9f9; 
+        }
+        .content { 
+            height: 600px; width: 500px; 
+            background: linear-gradient(to bottom, #3498db, #e74c3c); 
+        }
+        .status { margin-top: 10px; color: blue; font-weight: bold; min-height: 1.2em; }
+        section { border-bottom: 2px solid #ccc; padding: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section>
+            <h3>Завдання 1: Детектор кінця прокрутки</h3>
+            <p>В обробнику <b>onscroll</b> для елемента <b>box1</b> перевірити, чи сума поточної прокрутки (scrollTop) та видимої висоти (clientHeight) дорівнює повній висоті контенту (scrollHeight). Коли умова виконується, вивести "Ви дочитали!" у <b>res1</b>.</p>
+            <div id="box1" class="box">
+                <div class="content">Прокрути мене вниз до самого кінця...</div>
+            </div>
+            <div id="res1" class="status"></div>
+        </section>
+
+        <section>
+            <h3>Завдання 2: Пошук повної ширини контенту</h3>
+            <p>Отримати повну ширину контенту (включаючи приховану прокруткою частину) для <b>box2</b> і вивести її в консоль.</p>
+            <div id="box2" class="box">
+                <div class="content">Тут дуже широкий контент...</div>
+            </div>
+        </section>
+
+        <section>
+            <h3>Завдання 3: Розрахунок ширини смуги прокрутки</h3>
+            <p>Обчислити ширину вертикального скролбару за формулою: <b>offsetWidth</b> мінус рамки (<b>clientLeft</b> з обох боків) мінус <b>clientWidth</b>. Результат вивести в <b>res3</b>.</p>
+            <div id="box3" class="box">
+                <div style="height: 400px;">Контент для появи скролу</div>
+            </div>
+            <div id="res3" class="status"></div>
+        </section>
+    </div>
+
+    <script>
+    // Завдання 1: Детектор прокрутки.
+    const b1 = document.querySelector('#box1');
+    const res1 = document.querySelector('#res1');
+                // Твій код тут
+    b1.onscroll = function () {
+        if (b1.scrollTop + b1.clientHeight >= b1.scrollHeight) {
+            res1.textContent = "Ви дочитали!";
+        } else {
+            res1.textContent = "";
+        }
+    };
+
+    // Завдання 2: Вивести scrollWidth у консоль
+    const content2 = document.querySelector('#box2 .content');
+    console.log("Повна ширина контенту:", content2.scrollWidth);
+    // Твій код тут
+
+    // Завдання 3: Обчислити точну ширину скролбару
+
+    const b3 = document.querySelector('#box3');
+    const res3 = document.querySelector('#res3');
+    // Твій код тут: let sWidth = ...   
+
+    let sWidth = b3.offsetWidth - b3.clientWidth - b3.clientLeft - b3.clientLeft;
+
+    res3.textContent = "Ширина скролбару: " + sWidth + "px";
+    </script>
+</body>
+</html>

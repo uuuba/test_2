@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        .block {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="block">
+        <h3>Задача 1 (GroupBy)</h3>
+        <div id="task1"></div>
+    </div>
+
+    <div class="block">
+        <h3>Задача 2 (Total)</h3>
+        <div id="task2"></div>
+    </div>
+
+    <div class="block">
+        <h3>Задача 3 (Chars)</h3>
+        <div id="task3"></div>
+    </div>
+
+    <hr>
+
+    <h3>Задача 4 (Account)</h3>
+
+    <input type="number" id="amount" placeholder="Сума">
+    <button onclick="depositMoney()">Поповнити</button>
+    <button onclick="withdrawMoney()">Зняти</button>
+
+    <p id="balance">На вашому рахунку 0 грн</p>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

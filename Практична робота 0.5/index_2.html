@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 4-5: Вікно</title>
+    <style>
+        body {
+            height: 3000px;
+            font-family: sans-serif;
+        }
+
+        #btnUp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: none;
+            padding: 15px;
+            background: #aea727;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 20%;
+        }
+
+        .controls {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: white;
+            padding: 10px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="controls">
+        <button id="lock">Lock Scroll</button>
+        <button id="unlock">Unlock Scroll</button>
+    </div>
+
+    <button id="btnUp">Вгору ↑</button>
+
+    <script>
+    // Завдання 4: Кнопка "Вгору" з'являється, якщо прокручено більше висоти екрана
+    /**
+     * Додати обробник window.onscroll.
+
+    Якщо window.pageYOffset (або scrollY) стає більшим за висоту видимого екрана (document.documentElement.clientHeight), встановити для кнопки btnUp стиль display = 'block'.
+
+    Якщо менше — display = 'none'.
+
+    Додати клік на кнопку, який робить window.scrollTo({top: 0, behavior: 'smooth'}).
+    */
+    window.onscroll = function () {
+        const btn = document.querySelector('#btnUp');
+
+        if (window.pageYOffset > document.documentElement.clientHeight) {
+            btn.style.display = 'block';
+        } else {
+            btn.style.display = 'none';
+        }
+    };
+
+    // клік по кнопці "Вгору"
+    document.querySelector('#btnUp').onclick = function () {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    };
+
+
+    // Завдання 5: Функції блокування прокрутки сторінки
+    /**   nlock": повернути document.body.style.overflow = ''.
+
+    Додатково: спробувати компенсувати "стрибок" сторінки, додавши padding-right на ширину скролбару.
+    */
+    document.querySelector('#lock').onclick = function () {
+
+        // обчислюємо ширину скролбару
+        let sWidth = window.innerWidth - document.documentElement.clientWidth;
+
+        document.body.style.overflow = 'hidden';
+        document.body.style.paddingRight = sWidth + 'px';
+    };
+
+    document.querySelector('#unlock').onclick = function () {
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+    };
+    </script>
+</body>
+
+</html>

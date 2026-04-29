@@ -1,0 +1,34 @@
+input:focus {
+    border: solid 2px black;
+    outline: none;
+}
+
+.box {
+    width: 200px;
+    height: 200px;
+    background-color: coral;
+    margin: 50px;
+}
+#accordeon{
+    max-width: 600px;
+    margin: 20px auto;
+}
+#slider{
+    margin: 50px auto;
+    max-width: 600px;
+}
+#custom-handle {
+    width: 3em;
+    height: 1.6em;
+    top: 50%;
+    margin-top: -.8em;
+    text-align: center;
+    line-height: 1.6em;
+}
+#circle{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin: 100px;
+    background-color: brown;
+}

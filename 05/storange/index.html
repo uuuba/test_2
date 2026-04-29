@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<style>
+.bottomBar{
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-group{
+    display: flex;
+    gap: 24px;
+}
+
+.btn{
+    padding: 8px 16px;
+    border-radius: 8px;
+    background-color: rgb(255,174,0);
+    cursor: pointer;
+    border:none;
+}
+
+.decline-style{
+    background-color: rgb(121, 16, 16);
+    color:wheat;
+}
+
+.theme-switcher{
+    position: fixed;
+    top:30px;
+    right:30px;
+}
+
+
+
+
+body.dark{
+    background:rgb(84, 7, 7);
+    color:white;
+}
+
+body.dark .bottomBar{
+    background:#222;
+}
+
+body.dark input{
+    background:#333;
+    color:white;
+    border:1px solid #555;
+}
+
+</style>
+
+</head>
+<body>
+
+<form action="">
+
+    <div class="theme-switcher">
+        <label for="theme-switcher">THEME SWITCHER</label>
+
+        <input type="checkbox" name="theme-switcher" id="theme-switcher"
+        >
+    </div>
+
+
+    <div>
+        <input
+            type="text"
+            name="userName"
+            placeholder="name"
+        >
+    </div>
+
+
+    <div>
+        <input
+            type="text"
+            name="userEmail"
+            placeholder="email"
+        >
+    </div>
+
+
+    <div class="bottomBar">
+
+        <div class="text">
+            accept our policy
+        </div>
+        <div class="settings">
+            <form action="">
+                <div class="field">
+                    <label for="">Реклама</label>
+                    <input type="checkbox" name="" id=""></div>
+                <div class="field">
+                    <label for="">листи по емейлу</label>
+                    <input type="checkbox" name="" id=""></div>
+                <div class="field">
+                    <label for="">пиширення даних</label>
+                    <input type="checkbox" name="" id=""></div>
+                <div class="field">
+                    <label for="">збереження даних</label>
+                    <input type="checkbox" name="" id=""></div>
+            </form>
+        </div>
+
+        <div class="btn-group">
+
+            <button type="button" class="btn accept">
+                Accept
+            </button>
+
+            <button type="button" class="btn decline decline-style">
+                Decline
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+<script src="script.js"></script>
+
+</body>
+</html>

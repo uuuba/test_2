@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-top: 40px;
+        }
+
+        .task {
+            background: #fff;
+            padding: 16px;
+            border: 2px solid #444;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+
+        #menu {
+            display: flex;
+            list-style-type: none;
+            padding: 0;
+            gap: 24px;
+        }
+
+        #menu li {
+            cursor: pointer;
+            padding: 6px;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        #menu li:hover {
+            background: #e0e0e0;
+        }
+
+        .cards {
+            display: flex;
+            gap: 10px;
+        }
+
+        .card {
+            width: 120px;
+            height: 80px;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .toolbar button {
+            margin-right: 10px;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            border: 1px solid #333;
+            background-color: #fff;
+            transition: background 0.2s;
+        }
+
+        .toolbar button:hover {
+            background-color: #e0e0e0;
+        }
+
+        #gallery {
+            display: flex;
+            gap: 10px;
+        }
+
+        .photo {
+            width: 100px;
+            height: 70px;
+            background: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: transform 0.2s;
+        }
+
+        .photo:hover {
+            transform: scale(1.05);
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        td {
+            border: 1px solid #000;
+            padding: 8px;
+            width: 120px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        td:hover {
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Практика: Делегування подій</h1>
+
+    <!-- ================= TASK 1 ================= -->
+    <div class="task">
+        <h2>Задача 1 — Меню</h2>
+        <p>При кліку на пункт меню потрібно вивести його назву в консоль.</p>
+        <ul id="menu">
+            <li>Головна</li>
+            <li>Про нас</li>
+            <li>Контакти</li>
+        </ul>
+    </div>
+
+    <!-- ================= TASK 2 ================= -->
+    <div class="task">
+        <h2>Задача 2 — Картки</h2>
+        <p>При кліку на будь-яку картку потрібно змінювати її колір.</p>
+        <div class="cards" id="cards">
+            <div class="card"><span>Card 1</span></div>
+            <div class="card"><span>Card 2</span></div>
+            <div class="card"><span>Card 3</span></div>
+        </div>
+    </div>
+
+    <!-- ================= TASK 3 ================= -->
+    <div class="task">
+        <h2>Задача 3 — Панель кнопок</h2>
+        <p>Потрібно визначати, яку кнопку натиснули. Значення виводити в alert</p>
+        <div class="toolbar" id="toolbar">
+            <button data-action="save">Зберегти</button>
+            <button data-action="delete">Видалити</button>
+            <button data-action="edit">Редагувати</button>
+        </div>
+    </div>
+
+    <!-- ================= TASK 4 ================= -->
+    <div class="task">
+        <h2>Задача 4 — Галерея</h2>
+        <p>При кліку на елемент галереї потрібно показувати його номер (alert).</p>
+        <div id="gallery">
+            <div class="photo" data-id="1">Фото 1</div>
+            <div class="photo" data-id="2">Фото 2</div>
+            <div class="photo" data-id="3">Фото 3</div>
+        </div>
+    </div>
+
+    <!-- ================= TASK 5 ================= -->
+    <div class="task">
+        <h2>Задача 5 — Таблиця</h2>
+        <p>При кліку на будь-яку клітинку потрібно визначити номер рядка і вивести в консоль.</p>
+        <table id="table">
+            <tr><td>Row 1</td></tr>
+            <tr><td>Row 2</td></tr>
+            <tr><td>Row 3</td></tr>
+        </table>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // TASK 1 — Меню
+        document.getElementById('menu').addEventListener('click', e => {
+            if (e.target.tagName === 'LI') {
+                console.log('Вибрано пункт меню:', e.target.textContent);
+            }
+        });
+
+        // TASK 2 — Картки
+        document.getElementById('cards').addEventListener('click', e => {
+            const card = e.target.closest('.card');
+            if (card) {
+                const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
+                card.style.backgroundColor = randomColor;
+            }
+        });
+
+        // TASK 3 — Панель кнопок
+        document.getElementById('toolbar').addEventListener('click', e => {
+            const button = e.target.closest('button');
+            if (button) {
+                alert('Натиснута кнопка: ' + button.dataset.action);
+            }
+        });
+
+        // TASK 4 — Галерея
+        document.getElementById('gallery').addEventListener('click', e => {
+            const photo = e.target.closest('.photo');
+            if (photo) {
+                alert('Номер фото: ' + photo.dataset.id);
+            }
+        });
+
+        // TASK 5 — Таблиця
+        document.getElementById('table').addEventListener('click', e => {
+            const td = e.target.closest('td');
+            if (td) {
+                const row = td.parentElement;
+                const rowIndex = Array.from(td.parentElement.parentElement.rows).indexOf(row) + 1;
+                console.log('Номер рядка:', rowIndex);
+            }
+        });
+    </script>
+
+</body>
+</html>
